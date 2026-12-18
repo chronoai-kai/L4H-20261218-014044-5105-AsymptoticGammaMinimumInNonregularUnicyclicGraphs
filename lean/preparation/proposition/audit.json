@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A cycle has constant degree two and is excluded. Orders below four are excluded, and at order four the triangle with a single attached leaf meets every condition.",
+      "clause": "graph-class",
+      "conclusion": "All admissible graphs and only those graphs meet the predicate. Relabeling preserves degrees, paths and the correlation scores, so minimizing over labeled graphs gives the same minimum as over isomorphism classes.",
+      "definitions": "SimpleGraph (Fin n) supplies a finite, loopless, undirected graph without weights or multiple edges. The connected-graph cyclomatic number is edge count minus vertex count plus one, so n edges is exactly the unicyclic case. Unequal degrees express nonregularity.",
+      "dependencies": "The page 2 graph convention and class U_n^nr supply the source domain. The edge-count condition follows from the paper's cyclomatic-number formula. Fin, SimpleGraph, Connected, edgeSet and degree express these mathematical objects.",
+      "hypotheses": "The Eligible conjunction explicitly enforces 4 ≤ n, connectedness, n edges and two vertices of different degrees, with the other graph conditions supplied by its type.",
+      "nonvacuity": "For every n≥4 attach a path of n-3 edges at a triangle vertex. The resulting graph has n vertices and n edges, is connected, and has a degree-three attachment and degree-one leaf. This proves the class is nonempty at every index.",
+      "quantifiers": "The class ranges over every integer n at least four and every nonregular connected unicyclic graph on n vertices. Relabeling by Fin n covers all such graphs, and the existential graph binder in the minimum ranges over all labelings.",
+      "scope_and_credit": "This is the full class of Problem 2. Theorem 1.1 and the universal lower bound in Theorem 1.3 apply across it, including eligible graphs of every cycle length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Strict endpoint order excludes repeated endpoints. Excluding v from both endpoints handles its transit role. Multiple shortest paths contribute their exact relative share, and a vertex on none contributes zero.",
+      "clause": "betweenness",
+      "conclusion": "The finite sum of rational fractions gives precisely the unnormalized geodesic betweenness CB(v) in Section 2.1. Path reversal and graph isomorphisms preserve the fractions, so choosing an orientation through the Fin ordering preserves the source sum.",
+      "definitions": "finsetWalkLength at G.dist enumerates the walks of shortest possible length. Because the graph is connected and unweighted, these walks have no repeated vertex and are exactly the shortest paths. Filtering support membership counts paths through v, and rational division gives the precise fraction.",
+      "dependencies": "Section 2.1, page 4, defines the unordered endpoint sum of shortest-path ratios. Mathlib graph distance, finite walk enumeration, support and rational cardinality arithmetic implement the required score.",
+      "hypotheses": "Connectedness guarantees a positive number of shortest paths between distinct endpoints. Both endpoint exclusions ensure that v counts only as an internal transit vertex.",
+      "nonvacuity": "Every eligible graph has at least four vertices and paths between all vertices. In the triangle-plus-leaf example a leaf has zero betweenness while the neighbor of that leaf has positive betweenness from paths joining the leaf to other vertices.",
+      "quantifiers": "For each G and each vertex v, the filter selects exactly one orientation of each unordered distinct endpoint pair disjoint from v. For each selected pair, the walk enumeration covers all shortest paths.",
+      "scope_and_credit": "The formalization uses the native unnormalized geodesic centrality throughout the entire class, including cases with multiple shortest paths. This is the centrality used by Mostafa in the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A tie in either score yields product zero and contributes to neither count. A tie in both also contributes to neither. Either individual filtered set can be empty, and diagonal pairs are excluded.",
+      "clause": "pair-counts",
+      "conclusion": "The first component equals C and the second D. Reversing a pair reverses both differences and preserves their product, so the counts are independent of vertex labeling.",
+      "definitions": "The product multiplies the rational degree difference by the rational betweenness difference. Its strict positive and negative signs agree with the source's concordant and discordant sets, whose cardinalities are natural C and D.",
+      "dependencies": "Section 2.1 gives the strict product tests and counts. The rational betweenness definition, graph degrees and finite cardinalities provide all inputs. Exact rational computation preserves signs and ties.",
+      "hypotheses": "Each degree is cast to rational before subtraction, and both betweenness scores come from the same G. These signed differences retain their mathematical meaning even when one is negative.",
+      "nonvacuity": "In the triangle-plus-leaf graph the degree-one leaf and degree-three attachment give a strictly concordant pair. Theorem 1.1 guarantees C-D≥1 on the whole eligible class, hence at least one counted pair for every such graph.",
+      "quantifiers": "The pair filter ranges over all distinct vertex pairs, exactly once by strict order. The two sign filters range over that complete set and count concordant and discordant pairs separately.",
+      "scope_and_credit": "The pair counts are the native counts used by the paper in its definition of gamma. Theorem 1.1 proves strict predominance of concordant pairs in the entire class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If D=0, gamma is one since C is positive. Tied pairs never enter C+D. The definition's values for n below four are irrelevant to the final proposition because it uses k+4.",
+      "clause": "gamma-and-minimum",
+      "conclusion": "mostafaProblemTwoMinimum n equals the minimum of gamma over U_n^nr for every n≥4, since rational-to-real casts preserve exact values and the nonempty finite image has a least element.",
+      "definitions": "Both counts are cast to rationals before subtraction and addition. Their quotient (c-d)/(c+d) cast to real is precisely Definition 2.1's Goodman–Kruskal gamma. The infimum of a nonempty finite set of real values equals its attained minimum.",
+      "dependencies": "Definition 2.1 gives the ratio with C+D>0. Theorem 1.1 supplies C-D≥1 and hence the positive denominator, and Mathlib's real sInf expresses the finite minimum. The count definitions supply its exact input values.",
+      "hypotheses": "Theorem 1.1 states C-D≥1, and D is a natural cardinality. Thus C+D≥1 everywhere in the class, making the guard equivalent to the source's ratio domain without reducing the class. Eligibility also ensures the score is well defined.",
+      "nonvacuity": "The triangle with an attached path supplies a graph at every required order. There are finitely many simple graphs on Fin n because there are finitely many potential unordered edges. Theorem 1.1 makes every eligible gamma defined, hence the real image is finite and nonempty.",
+      "quantifiers": "For each n the minimum definition considers every graph on Fin n satisfying Eligible. Theorem 1.1 ensures every eligible graph meets the additional positive-denominator filter, so the image comprises all native gamma values.",
+      "scope_and_credit": "Theorem 1.3 proves gamma≥1/(2n-3) universally for n≥4 and computes triangle–cherry gamma as 2/(n-4) for all n≥8. This bounds the class minimum, while finite-order minimality of the family is established for orders eight, nine and ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=0 the order is four, followed by five, six and seven and all subsequent integers. The triangle–cherry construction starts at eight and supplies an upper bound for the entire later tail. A finite initial segment does not affect a liminf.",
+      "clause": "asymptotic-constant",
+      "conclusion": "The final closed proposition is the equality of the limit inferior of n times the per-order class minimum to two, exactly Problem 2's c1=2. No condition about unique minimizing graphs is asserted.",
+      "definitions": "The sequence multiplies the real value of n by the true minimum of native gamma for n vertices. Filter.liminf atTop is the lower limit of this sequence and the right-hand side is the real number two.",
+      "dependencies": "Section 6 Problem 2 defines c1 through that liminf. Theorem 1.3 and Section 4.2 give the proved two comparison bounds, approaching one half and two. The Mathlib real infimum and natural atTop liminf encode the original mathematical assertion.",
+      "hypotheses": "Eligibility and the denominator condition have the source meanings checked in the previous clauses. The shift of four encodes the exact source order bound and imposes no restriction on the tail or extremizer.",
+      "nonvacuity": "The minimum exists at every required order. Theorem 1.3 gives n/(2n-3) as a lower bound on the scaled minimum and 2n/(n-4) as an upper bound for n≥8. These ensure finite bounded tail behavior and a real liminf.",
+      "quantifiers": "Natural k with n=k+4 runs through every integer n≥4 in increasing order. The atTop filter retains the complete tail, and each inner minimum ranges over the whole eligible class at that order.",
+      "scope_and_credit": "The conjectured equality is open in v1. Theorem 1.3 yields 1/2≤c1≤2 and the triangle–cherry upper witness at every n≥8. Remark 4.1 and Table 3 report exact minima for that family at n=8,9,10, with gamma values 1/2, 2/5, 1/3. Establishing the matching universal asymptotic lower bound would complete the equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6738b38ce25d25fee1c8be5988025b814f5f8d70a10730e6eb4be6b13268f342",
+  "repository": "lean4human/L4H-20261218-014044-5105-AsymptoticGammaMinimumInNonregularUnicyclicGraphs",
+  "reviewer_operation": "site-review-i1ShqisMV6L-ZeVwejuI6eW81yiKeG_zE9ykljQVdqY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses cover the entire original statement in v1, Section 6, Problem 2. Page 2 supplies the full graph convention and U_n^nr domain. Section 2.1 supplies the geodesic betweenness and strict pair counts. Definition 2.1 supplies the ratio, with Theorem 1.1 guaranteeing its positive denominator throughout the graph class. The minimum is taken over the finite nonempty image of every eligible graph at each order. The final clause preserves the scaling and liminf and its equality to two over all n≥4. Problem 2 explicitly conjectures c1=2, with c1 defined by this expression. Its mention of the triangle–cherry family identifies an existing asymptotic upper witness proved in Theorem 1.3, which needs no further conjunct. English manuscript and both admin language statements agree on all definitions, hypotheses and the conclusion. The author, arXiv version, year, locators, subject labels and reference roles match the paper. The priorCredit and reading credit give the proved bounds and finite-order evidence, and the conjectured equality remains the target. The context revision, frozen source commit and SHA-256 agree with the supplied admin and target.",
+  "source_digest": "ea93341c4c71c6d65582eb2ead9b7785f4c50181a03aea7292bd7443b26ade35",
+  "target_id": "proposition"
+}

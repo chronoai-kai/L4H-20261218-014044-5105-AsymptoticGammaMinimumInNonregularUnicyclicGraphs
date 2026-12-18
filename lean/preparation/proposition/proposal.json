@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 4$, let $\\mathcal U_n^{\\mathrm{nr}}$ be the class of finite, simple, connected, unweighted graphs on $n$ vertices with $n$ edges and at least two vertices of different degrees.",
+      "id": "graph-class",
+      "lean_fragment": "def mostafaProblemTwoEligible {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  letI : DecidableRel G.Adj := Classical.decRel G.Adj\n  4 ≤ n ∧ G.Connected ∧ Nat.card G.edgeSet = n ∧ ∃ u v, G.degree u ≠ G.degree v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $G=(V,E)$ in this class, let $d(v)$ be the degree of $v$. Write $\\sigma_{st}$ for the number of shortest paths between $s$ and $t$, and $\\sigma_{st}(v)$ for the number of those paths through $v$. The unnormalized geodesic betweenness is\n$$\nb(v)=\\sum_{\\substack{\\{s,t\\}\\subseteq V\\setminus\\{v\\}\\\\s\\ne t}}\\frac{\\sigma_{st}(v)}{\\sigma_{st}}.\n$$\nThe sum counts each unordered pair of distinct endpoints once. Connectedness ensures $\\sigma_{st}>0$.",
+      "id": "betweenness",
+      "lean_fragment": "noncomputable def mostafaProblemTwoBetweenness {n : ℕ} (G : SimpleGraph (Fin n))\n    (v : Fin n) : ℚ := by\n  letI : DecidableRel G.Adj := Classical.decRel G.Adj\n  let endpoints : Finset (Fin n × Fin n) :=\n    Finset.univ.filter fun p => p.1 < p.2 ∧ p.1 ≠ v ∧ p.2 ≠ v\n  exact ∑ p ∈ endpoints,\n    let geodesics := G.finsetWalkLength (G.dist p.1 p.2) p.1 p.2\n    ((geodesics.filter fun w => v ∈ w.support).card : ℚ) / (geodesics.card : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C(G)$ and $D(G)$ be the numbers of unordered pairs $\\{u,v\\}$ of distinct vertices for which $(d(u)-d(v))(b(u)-b(v))$ is strictly positive and strictly negative, respectively. Ties in either score contribute to neither count.",
+      "id": "pair-counts",
+      "lean_fragment": "noncomputable def mostafaProblemTwoPairCounts {n : ℕ} (G : SimpleGraph (Fin n)) :\n    ℕ × ℕ := by\n  letI : DecidableRel G.Adj := Classical.decRel G.Adj\n  let pairs : Finset (Fin n × Fin n) := Finset.univ.filter fun p => p.1 < p.2\n  let score := mostafaProblemTwoBetweenness G\n  let product : Fin n × Fin n → ℚ := fun p =>\n    ((G.degree p.1 : ℚ) - (G.degree p.2 : ℚ)) * (score p.1 - score p.2)\n  exact ((pairs.filter fun p => 0 < product p).card,\n    (pairs.filter fun p => product p < 0).card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Theorem 1.1 gives $C(G)+D(G)>0$ on this class, so the Goodman–Kruskal gamma is defined by\n$$\n\\gamma(G)=\\frac{C(G)-D(G)}{C(G)+D(G)}.\n$$",
+      "id": "gamma-and-minimum",
+      "lean_fragment": "noncomputable def mostafaProblemTwoMinimum (n : ℕ) : ℝ :=\n  sInf {x : ℝ | ∃ G : SimpleGraph (Fin n), mostafaProblemTwoEligible G ∧\n    (let counts := mostafaProblemTwoPairCounts G\n     let c : ℚ := counts.1\n     let d : ℚ := counts.2\n     0 < counts.1 + counts.2 ∧ x = (((c - d) / (c + d) : ℚ) : ℝ))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the conjecture that\n$$\n\\liminf_{n\\to\\infty}\\,n\\min_{G\\in\\mathcal U_n^{\\mathrm{nr}}}\\gamma(G)=2.\n$$",
+      "id": "asymptotic-constant",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  Filter.liminf\n    (fun k : ℕ => ((k + 4 : ℕ) : ℝ) * mostafaProblemTwoMinimum (k + 4))\n    Filter.atTop = 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-79fed9b7aac98d145867fed94e3df785de383bb4",
+  "reading": {
+    "en": {
+      "contribution": "Settling this conjecture would determine whether the limit inferior of the graph order times the minimum Goodman–Kruskal gamma over all nonregular unicyclic graphs equals two. The triangle–cherry construction already supplies the asymptotic upper bound. A proof of equality must establish the matching asymptotic lower bound over the entire graph class.",
+      "credit": "Mostafa Mohamed Samy Mostafa posed this conjecture in Section 6, Problem 2, of arXiv:2612.25511v1 (2026). Theorem 1.1 proves that the concordant count exceeds the discordant count by at least one throughout the class, so gamma is defined and positive. Theorem 1.3 and its proof in Section 4.2 establish a universal lower bound of the reciprocal of the quantity obtained by doubling the order and subtracting three, and compute gamma for the triangle–cherry family as two divided by the quantity obtained by subtracting four from the order for every order at least eight. These bounds put the limit inferior of the order times the class minimum between one half and two. Remark 4.1 and Table 3 report exhaustive minima attained by the family at orders eight, nine and ten, with respective gamma values one half, two fifths and one third.",
+      "motivation": "Degree and geodesic betweenness rank vertices by different aspects of their importance. The Goodman–Kruskal gamma coefficient accounts for ties and measures agreement among pairs that can be compared in both rankings. In nonregular unicyclic graphs gamma is always positive, although the smallest possible value decreases on the scale of the reciprocal of the graph order. Problem 2 asks for the exact asymptotic constant.",
+      "statement": "For each integer $n\\ge 4$, let $\\mathcal U_n^{\\mathrm{nr}}$ be the class of finite, simple, connected, unweighted graphs on $n$ vertices with $n$ edges and at least two vertices of different degrees.\n\nFor $G=(V,E)$ in this class, let $d(v)$ be the degree of $v$. Write $\\sigma_{st}$ for the number of shortest paths between $s$ and $t$, and $\\sigma_{st}(v)$ for the number of those paths through $v$. The unnormalized geodesic betweenness is\n$$\nb(v)=\\sum_{\\substack{\\{s,t\\}\\subseteq V\\setminus\\{v\\}\\\\s\\ne t}}\\frac{\\sigma_{st}(v)}{\\sigma_{st}}.\n$$\nThe sum counts each unordered pair of distinct endpoints once. Connectedness ensures $\\sigma_{st}>0$.\n\nLet $C(G)$ and $D(G)$ be the numbers of unordered pairs $\\{u,v\\}$ of distinct vertices for which $(d(u)-d(v))(b(u)-b(v))$ is strictly positive and strictly negative, respectively. Ties in either score contribute to neither count. Theorem 1.1 gives $C(G)+D(G)>0$ on this class, so the Goodman–Kruskal gamma is defined by\n$$\n\\gamma(G)=\\frac{C(G)-D(G)}{C(G)+D(G)}.\n$$\n\nProve the conjecture that\n$$\n\\liminf_{n\\to\\infty}\\,n\\min_{G\\in\\mathcal U_n^{\\mathrm{nr}}}\\gamma(G)=2.\n$$",
+      "title": "Asymptotic Goodman–Kruskal gamma minimum in nonregular unicyclic graphs"
+    },
+    "zh": {
+      "contribution": "解决此猜想将确定阶数乘以全体非正则单圈图的古德曼–克鲁斯卡尔伽马系数最小值所得数列的下极限是否等于二。已有的三角形–樱桃图族给出了渐近上界。证明该等式还须对整个图类建立与之匹配的渐近下界。",
+      "credit": "Mostafa Mohamed Samy Mostafa 在 arXiv:2612.25511v1（2026 年）第 6 节第 2 题中提出此猜想。定理 1.1 证明该类图的一致对数比不一致对数至少多一，因此伽马系数有定义且为正。定理 1.3 及第 4.2 节中的证明给出普遍下界，即一除以阶数的两倍减三所得的数，并证明当阶数至少为八时，三角形–樱桃图族的伽马系数等于二除以阶数减四所得的数。由此，阶数乘以整个图类的最小系数所得数列的下极限介于二分之一和二之间。注 4.1 和表 3 报告穷举结果，该图族在阶数八、九、十时达到最小值，分别为二分之一、五分之二和三分之一。",
+      "motivation": "顶点度数和最短路径中介中心性从不同角度衡量顶点的重要性。古德曼–克鲁斯卡尔伽马系数考虑排名中的并列情况，衡量两种排名中均可比较的顶点对的一致程度。在非正则单圈图中，该系数始终为正，但其最小值按图的阶数倒数的量级衰减。第 2 题要求确定精确的渐近常数。",
+      "statement": "对每个整数 $n\\ge 4$，记 $\\mathcal U_n^{\\mathrm{nr}}$ 为所有具有 $n$ 个顶点和 $n$ 条边，且至少有两个顶点度数不同的有限简单连通无权图组成的类。\n\n对该类中的图 $G=(V,E)$，设 $d(v)$ 为顶点 $v$ 的度。记 $\\sigma_{st}$ 为 $s$ 到 $t$ 的最短路径数，$\\sigma_{st}(v)$ 为其中经过 $v$ 的路径数。顶点 $v$ 的未归一化最短路径中介中心性为\n$$\nb(v)=\\sum_{\\substack{\\{s,t\\}\\subseteq V\\setminus\\{v\\}\\\\s\\ne t}}\\frac{\\sigma_{st}(v)}{\\sigma_{st}}.\n$$\n求和时每个由不同顶点组成的无序端点对只计一次。连通性保证 $\\sigma_{st}>0$。\n\n令 $C(G)$ 和 $D(G)$ 分别为满足 $(d(u)-d(v))(b(u)-b(v))$ 严格为正和严格为负的不同顶点无序对 $\\{u,v\\}$ 的个数。任一指标并列的顶点对均不计入这两个计数。由原文定理 1.1，该类图满足 $C(G)+D(G)>0$，故古德曼–克鲁斯卡尔伽马系数定义为\n$$\n\\gamma(G)=\\frac{C(G)-D(G)}{C(G)+D(G)}.\n$$\n\n证明以下猜想\n$$\n\\liminf_{n\\to\\infty}\\,n\\min_{G\\in\\mathcal U_n^{\\mathrm{nr}}}\\gamma(G)=2.\n$$",
+      "title": "非正则单圈图的古德曼–克鲁斯卡尔伽马系数渐近最小值"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-014044-5105-AsymptoticGammaMinimumInNonregularUnicyclicGraphs",
+  "review_scope": {
+    "boundary_cases": "At n=4 the triangle with one attached leaf is eligible. Cycles are regular and excluded. Strict pair order excludes diagonals, the endpoint filter excludes the transit vertex, and strict product signs exclude all ties. Connectedness and Theorem 1.1 guarantee positive denominators. The triangle–cherry witness starts at n=8, which suffices for asymptotics.",
+    "correspondence": {
+      "conclusion": "The lower limit at infinity of the order times the minimum gamma over the entire nonregular unicyclic class is conjectured to be two. The real infimum is the finite nonempty class minimum and the natural atTop sequence is exactly the required index tail.",
+      "correspondence": "The English original statement in the frozen README is identical to the admin English statement. The admin Chinese title, statement, assumptions, source and reference translations agree mathematically, including the same three displayed formulas, graph class, distinct unordered pairs and positivity. Degree, path counts and scores are invariant under relabeling by Fin n. The exact target bytes equal admin.content.leanStatement and the context target digest.",
+      "definitions": "The page 2 graph convention, Section 2.1 and Definition 2.1 on page 4 specify the complete finite simple graph class, unnormalized geodesic betweenness on unordered endpoints, strict concordant and discordant counts, and (C-D)/(C+D). Lean represents the scores and ratio with exact rational arithmetic.",
+      "hypotheses": "Every graph must be connected, have n vertices and n edges, with n≥4 and nonconstant degree, under the finite simple unweighted convention. Theorem 1.1 ensures C+D>0 for every graph of this class. The shift k+4 covers all eligible orders.",
+      "reviewer": "site-review-i1ShqisMV6L-ZeVwejuI6eW81yiKeG_zE9ykljQVdqY",
+      "scope": "The theorem and priorCredit scopes agree with v1. Theorem 1.1 proves positivity, Theorem 1.3 proves the universal lower bound and the triangle–cherry upper witness for every n≥8, and Remark 4.1 with Table 3 documents finite-order minima at 8, 9, 10. The open-question classification and original-conjecture reference credit the original proposer with the year 2026, and the other references are background for the partial results. This is a textual mathematical source review.",
+      "source_statement": "Mostafa Mohamed Samy Mostafa, arXiv:2612.25511v1 (2026), Section 6, Problem 2, Exact Unicyclic Asymptotic Constant, page 13, defines c1 as liminf as n tends to infinity of n times the minimum gamma over U_n^nr and states \"we conjecture that c1 = 2, attained asymptotically\n    by the triangle–cherry family Un∗ .\" The frozen README expands the source definitions and reproduces the same equality."
+    },
+    "dependencies": "Mathlib SimpleGraph, finsetWalkLength, dist, finite cardinality, rational arithmetic, real sInf and Filter.liminf express the source objects. Theorem 1.1 supplies the semantic justification of the positive denominator for the whole class. Section 2.1 determines gamma, while Theorem 1.3, Remark 4.1 and Table 3 establish the existing bounds and finite-order evidence.",
+    "domains": "Natural orders n≥4, finite simple unweighted undirected graphs on Fin n, connectedness, n edges and unequal degrees specify the exact class. Degrees and pair counts are natural, scores and ratios rational, and the minimum and liminf real.",
+    "nonvacuity": "For every n≥4 a triangle with an attached path of n-3 edges has n vertices, n edges, is connected and nonregular, witnessing eligibility. Connectivity gives each distinct endpoint pair a shortest path. Theorem 1.1 implies C+D≥1, so the gamma image at each order is nonempty and finite. Theorem 1.3 bounds the scaled minimum on its tail, assuring a finite real liminf.",
+    "preparer": "site-publication-79fed9b7aac98d145867fed94e3df785de383bb4",
+    "reviewer": "site-review-i1ShqisMV6L-ZeVwejuI6eW81yiKeG_zE9ykljQVdqY",
+    "source_sha256": "ea93341c4c71c6d65582eb2ead9b7785f4c50181a03aea7292bd7443b26ade35",
+    "target_digest": "67575fd7513ef072cd1b74dc2fca3aeac0ca427670851f829a1251032dd84d86"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mostafa Mohamed Samy Mostafa"
+    ],
+    "locator": "arXiv:2612.25511v1, Section 6, Problem 2, Exact Unicyclic Asymptotic Constant, page 13",
+    "path": "README.md",
+    "prior_credit": "Mostafa's Theorem 1.3 proves that the constant lies between one half and two. The triangle–cherry family supplies the upper bound at all orders from eight onward. Table 3 and Remark 4.1 report finite-order minima, with the triangle–cherry family attaining them at orders eight, nine and ten.",
+    "revision": "79fed9b7aac98d145867fed94e3df785de383bb4",
+    "sha256": "ea93341c4c71c6d65582eb2ead9b7785f4c50181a03aea7292bd7443b26ade35"
+  },
+  "source_digest": "ea93341c4c71c6d65582eb2ead9b7785f4c50181a03aea7292bd7443b26ade35",
+  "sources": {
+    "README.md": {
+      "sha256": "ea93341c4c71c6d65582eb2ead9b7785f4c50181a03aea7292bd7443b26ade35"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Unnormalized geodesic betweenness from Section 2.1, with one representative\n    of each unordered pair of distinct endpoints away from v. -/\nnoncomputable def mostafaProblemTwoBetweenness {n : ℕ} (G : SimpleGraph (Fin n))\n    (v : Fin n) : ℚ := by\n  letI : DecidableRel G.Adj := Classical.decRel G.Adj\n  let endpoints : Finset (Fin n × Fin n) :=\n    Finset.univ.filter fun p => p.1 < p.2 ∧ p.1 ≠ v ∧ p.2 ≠ v\n  exact ∑ p ∈ endpoints,\n    let geodesics := G.finsetWalkLength (G.dist p.1 p.2) p.1 p.2\n    ((geodesics.filter fun w => v ∈ w.support).card : ℚ) / (geodesics.card : ℚ)\n\n/-- The two natural-number cardinalities C and D from Definition 2.1. -/\nnoncomputable def mostafaProblemTwoPairCounts {n : ℕ} (G : SimpleGraph (Fin n)) :\n    ℕ × ℕ := by\n  letI : DecidableRel G.Adj := Classical.decRel G.Adj\n  let pairs : Finset (Fin n × Fin n) := Finset.univ.filter fun p => p.1 < p.2\n  let score := mostafaProblemTwoBetweenness G\n  let product : Fin n × Fin n → ℚ := fun p =>\n    ((G.degree p.1 : ℚ) - (G.degree p.2 : ℚ)) * (score p.1 - score p.2)\n  exact ((pairs.filter fun p => 0 < product p).card,\n    (pairs.filter fun p => product p < 0).card)\n\ndef mostafaProblemTwoEligible {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  letI : DecidableRel G.Adj := Classical.decRel G.Adj\n  4 ≤ n ∧ G.Connected ∧ Nat.card G.edgeSet = n ∧ ∃ u v, G.degree u ≠ G.degree v\n\n/-- At each order n at least four the admissible range is finite and nonempty.\n    Theorem 1.1 gives the positive denominator on the whole graph class. -/\nnoncomputable def mostafaProblemTwoMinimum (n : ℕ) : ℝ :=\n  sInf {x : ℝ | ∃ G : SimpleGraph (Fin n), mostafaProblemTwoEligible G ∧\n    (let counts := mostafaProblemTwoPairCounts G\n     let c : ℚ := counts.1\n     let d : ℚ := counts.2\n     0 < counts.1 + counts.2 ∧ x = (((c - d) / (c + d) : ℚ) : ℝ))}\n\n/-- Section 6, Problem 2, with k + 4 running through all eligible orders. -/\ndef wishpool_target_prop : Prop :=\n  Filter.liminf\n    (fun k : ℕ => ((k + 4 : ℕ) : ℝ) * mostafaProblemTwoMinimum (k + 4))\n    Filter.atTop = 2\n",
+    "state": "preparing",
+    "target_digest": "67575fd7513ef072cd1b74dc2fca3aeac0ca427670851f829a1251032dd84d86"
+  },
+  "target_id": "proposition"
+}

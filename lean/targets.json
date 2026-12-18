@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "67575fd7513ef072cd1b74dc2fca3aeac0ca427670851f829a1251032dd84d86",
-      "source": {
-        "revision": "79fed9b7aac98d145867fed94e3df785de383bb4",
-        "path": "README.md",
-        "sha256": "ea93341c4c71c6d65582eb2ead9b7785f4c50181a03aea7292bd7443b26ade35",
-        "authors": [
-          "Mostafa Mohamed Samy Mostafa"
-        ],
-        "locator": "arXiv:2612.25511v1, Section 6, Problem 2, Exact Unicyclic Asymptotic Constant, page 13",
-        "prior_credit": "Mostafa's Theorem 1.3 proves that the constant lies between one half and two. The triangle–cherry family supplies the upper bound at all orders from eight onward. Table 3 and Remark 4.1 report finite-order minima, with the triangle–cherry family attaining them at orders eight, nine and ten."
-      },
       "reading": {
         "en": {
           "statement": "For each integer $n\\ge 4$, let $\\mathcal U_n^{\\mathrm{nr}}$ be the class of finite, simple, connected, unweighted graphs on $n$ vertices with $n$ edges and at least two vertices of different degrees.\n\nFor $G=(V,E)$ in this class, let $d(v)$ be the degree of $v$. Write $\\sigma_{st}$ for the number of shortest paths between $s$ and $t$, and $\\sigma_{st}(v)$ for the number of those paths through $v$. The unnormalized geodesic betweenness is\n$$\nb(v)=\\sum_{\\substack{\\{s,t\\}\\subseteq V\\setminus\\{v\\}\\\\s\\ne t}}\\frac{\\sigma_{st}(v)}{\\sigma_{st}}.\n$$\nThe sum counts each unordered pair of distinct endpoints once. Connectedness ensures $\\sigma_{st}>0$.\n\nLet $C(G)$ and $D(G)$ be the numbers of unordered pairs $\\{u,v\\}$ of distinct vertices for which $(d(u)-d(v))(b(u)-b(v))$ is strictly positive and strictly negative, respectively. Ties in either score contribute to neither count. Theorem 1.1 gives $C(G)+D(G)>0$ on this class, so the Goodman–Kruskal gamma is defined by\n$$\n\\gamma(G)=\\frac{C(G)-D(G)}{C(G)+D(G)}.\n$$\n\nProve the conjecture that\n$$\n\\liminf_{n\\to\\infty}\\,n\\min_{G\\in\\mathcal U_n^{\\mathrm{nr}}}\\gamma(G)=2.\n$$",
@@ -35,7 +23,43 @@
           "title": "非正则单圈图的古德曼–克鲁斯卡尔伽马系数渐近最小值",
           "value": "刻画非正则单圈图中度与中介中心性的古德曼–克鲁斯卡尔伽马系数在各阶数上的最小值所对应的精确渐近常数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At n=4 the triangle with one attached leaf is eligible. Cycles are regular and excluded. Strict pair order excludes diagonals, the endpoint filter excludes the transit vertex, and strict product signs exclude all ties. Connectedness and Theorem 1.1 guarantee positive denominators. The triangle–cherry witness starts at n=8, which suffices for asymptotics.",
+        "correspondence": {
+          "conclusion": "The lower limit at infinity of the order times the minimum gamma over the entire nonregular unicyclic class is conjectured to be two. The real infimum is the finite nonempty class minimum and the natural atTop sequence is exactly the required index tail.",
+          "correspondence": "The English original statement in the frozen README is identical to the admin English statement. The admin Chinese title, statement, assumptions, source and reference translations agree mathematically, including the same three displayed formulas, graph class, distinct unordered pairs and positivity. Degree, path counts and scores are invariant under relabeling by Fin n. The exact target bytes equal admin.content.leanStatement and the context target digest.",
+          "definitions": "The page 2 graph convention, Section 2.1 and Definition 2.1 on page 4 specify the complete finite simple graph class, unnormalized geodesic betweenness on unordered endpoints, strict concordant and discordant counts, and (C-D)/(C+D). Lean represents the scores and ratio with exact rational arithmetic.",
+          "hypotheses": "Every graph must be connected, have n vertices and n edges, with n≥4 and nonconstant degree, under the finite simple unweighted convention. Theorem 1.1 ensures C+D>0 for every graph of this class. The shift k+4 covers all eligible orders.",
+          "reviewer": "site-review-i1ShqisMV6L-ZeVwejuI6eW81yiKeG_zE9ykljQVdqY",
+          "scope": "The theorem and priorCredit scopes agree with v1. Theorem 1.1 proves positivity, Theorem 1.3 proves the universal lower bound and the triangle–cherry upper witness for every n≥8, and Remark 4.1 with Table 3 documents finite-order minima at 8, 9, 10. The open-question classification and original-conjecture reference credit the original proposer with the year 2026, and the other references are background for the partial results. This is a textual mathematical source review.",
+          "source_statement": "Mostafa Mohamed Samy Mostafa, arXiv:2612.25511v1 (2026), Section 6, Problem 2, Exact Unicyclic Asymptotic Constant, page 13, defines c1 as liminf as n tends to infinity of n times the minimum gamma over U_n^nr and states \"we conjecture that c1 = 2, attained asymptotically\n    by the triangle–cherry family Un∗ .\" The frozen README expands the source definitions and reproduces the same equality."
+        },
+        "dependencies": "Mathlib SimpleGraph, finsetWalkLength, dist, finite cardinality, rational arithmetic, real sInf and Filter.liminf express the source objects. Theorem 1.1 supplies the semantic justification of the positive denominator for the whole class. Section 2.1 determines gamma, while Theorem 1.3, Remark 4.1 and Table 3 establish the existing bounds and finite-order evidence.",
+        "domains": "Natural orders n≥4, finite simple unweighted undirected graphs on Fin n, connectedness, n edges and unequal degrees specify the exact class. Degrees and pair counts are natural, scores and ratios rational, and the minimum and liminf real.",
+        "evidence": {
+          "audit_sha256": "01db7b277586bb66e359150290631d41d14a7bc9122707f2c3572cf09c617ab0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6738b38ce25d25fee1c8be5988025b814f5f8d70a10730e6eb4be6b13268f342"
+        },
+        "nonvacuity": "For every n≥4 a triangle with an attached path of n-3 edges has n vertices, n edges, is connected and nonregular, witnessing eligibility. Connectivity gives each distinct endpoint pair a shortest path. Theorem 1.1 implies C+D≥1, so the gamma image at each order is nonempty and finite. Theorem 1.3 bounds the scaled minimum on its tail, assuring a finite real liminf.",
+        "preparer": "site-publication-79fed9b7aac98d145867fed94e3df785de383bb4",
+        "reviewer": "site-review-i1ShqisMV6L-ZeVwejuI6eW81yiKeG_zE9ykljQVdqY",
+        "source_sha256": "ea93341c4c71c6d65582eb2ead9b7785f4c50181a03aea7292bd7443b26ade35",
+        "target_digest": "67575fd7513ef072cd1b74dc2fca3aeac0ca427670851f829a1251032dd84d86"
+      },
+      "source": {
+        "authors": [
+          "Mostafa Mohamed Samy Mostafa"
+        ],
+        "locator": "arXiv:2612.25511v1, Section 6, Problem 2, Exact Unicyclic Asymptotic Constant, page 13",
+        "path": "README.md",
+        "prior_credit": "Mostafa's Theorem 1.3 proves that the constant lies between one half and two. The triangle–cherry family supplies the upper bound at all orders from eight onward. Table 3 and Remark 4.1 report finite-order minima, with the triangle–cherry family attaining them at orders eight, nine and ten.",
+        "revision": "79fed9b7aac98d145867fed94e3df785de383bb4",
+        "sha256": "ea93341c4c71c6d65582eb2ead9b7785f4c50181a03aea7292bd7443b26ade35"
+      },
+      "state": "ready",
+      "target_digest": "67575fd7513ef072cd1b74dc2fca3aeac0ca427670851f829a1251032dd84d86"
     }
   }
 }
