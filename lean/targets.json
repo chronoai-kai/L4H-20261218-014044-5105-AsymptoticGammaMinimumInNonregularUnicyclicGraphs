@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-014044-5105-AsymptoticGammaMinimumInNonregularUnicyclicGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "67575fd7513ef072cd1b74dc2fca3aeac0ca427670851f829a1251032dd84d86",
+      "source": {
+        "revision": "79fed9b7aac98d145867fed94e3df785de383bb4",
+        "path": "README.md",
+        "sha256": "ea93341c4c71c6d65582eb2ead9b7785f4c50181a03aea7292bd7443b26ade35",
+        "authors": [
+          "Mostafa Mohamed Samy Mostafa"
+        ],
+        "locator": "arXiv:2612.25511v1, Section 6, Problem 2, Exact Unicyclic Asymptotic Constant, page 13",
+        "prior_credit": "Mostafa's Theorem 1.3 proves that the constant lies between one half and two. The triangle–cherry family supplies the upper bound at all orders from eight onward. Table 3 and Remark 4.1 report finite-order minima, with the triangle–cherry family attaining them at orders eight, nine and ten."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 4$, let $\\mathcal U_n^{\\mathrm{nr}}$ be the class of finite, simple, connected, unweighted graphs on $n$ vertices with $n$ edges and at least two vertices of different degrees.\n\nFor $G=(V,E)$ in this class, let $d(v)$ be the degree of $v$. Write $\\sigma_{st}$ for the number of shortest paths between $s$ and $t$, and $\\sigma_{st}(v)$ for the number of those paths through $v$. The unnormalized geodesic betweenness is\n$$\nb(v)=\\sum_{\\substack{\\{s,t\\}\\subseteq V\\setminus\\{v\\}\\\\s\\ne t}}\\frac{\\sigma_{st}(v)}{\\sigma_{st}}.\n$$\nThe sum counts each unordered pair of distinct endpoints once. Connectedness ensures $\\sigma_{st}>0$.\n\nLet $C(G)$ and $D(G)$ be the numbers of unordered pairs $\\{u,v\\}$ of distinct vertices for which $(d(u)-d(v))(b(u)-b(v))$ is strictly positive and strictly negative, respectively. Ties in either score contribute to neither count. Theorem 1.1 gives $C(G)+D(G)>0$ on this class, so the Goodman–Kruskal gamma is defined by\n$$\n\\gamma(G)=\\frac{C(G)-D(G)}{C(G)+D(G)}.\n$$\n\nProve the conjecture that\n$$\n\\liminf_{n\\to\\infty}\\,n\\min_{G\\in\\mathcal U_n^{\\mathrm{nr}}}\\gamma(G)=2.\n$$",
+          "title": "Asymptotic Goodman–Kruskal gamma minimum in nonregular unicyclic graphs",
+          "value": "Fixes the exact asymptotic constant for the least degree–betweenness Goodman–Kruskal association at each order of nonregular unicyclic graphs."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 4$，记 $\\mathcal U_n^{\\mathrm{nr}}$ 为所有具有 $n$ 个顶点和 $n$ 条边，且至少有两个顶点度数不同的有限简单连通无权图组成的类。\n\n对该类中的图 $G=(V,E)$，设 $d(v)$ 为顶点 $v$ 的度。记 $\\sigma_{st}$ 为 $s$ 到 $t$ 的最短路径数，$\\sigma_{st}(v)$ 为其中经过 $v$ 的路径数。顶点 $v$ 的未归一化最短路径中介中心性为\n$$\nb(v)=\\sum_{\\substack{\\{s,t\\}\\subseteq V\\setminus\\{v\\}\\\\s\\ne t}}\\frac{\\sigma_{st}(v)}{\\sigma_{st}}.\n$$\n求和时每个由不同顶点组成的无序端点对只计一次。连通性保证 $\\sigma_{st}>0$。\n\n令 $C(G)$ 和 $D(G)$ 分别为满足 $(d(u)-d(v))(b(u)-b(v))$ 严格为正和严格为负的不同顶点无序对 $\\{u,v\\}$ 的个数。任一指标并列的顶点对均不计入这两个计数。由原文定理 1.1，该类图满足 $C(G)+D(G)>0$，故古德曼–克鲁斯卡尔伽马系数定义为\n$$\n\\gamma(G)=\\frac{C(G)-D(G)}{C(G)+D(G)}.\n$$\n\n证明以下猜想\n$$\n\\liminf_{n\\to\\infty}\\,n\\min_{G\\in\\mathcal U_n^{\\mathrm{nr}}}\\gamma(G)=2.\n$$",
+          "title": "非正则单圈图的古德曼–克鲁斯卡尔伽马系数渐近最小值",
+          "value": "刻画非正则单圈图中度与中介中心性的古德曼–克鲁斯卡尔伽马系数在各阶数上的最小值所对应的精确渐近常数。"
+        }
+      }
+    }
+  }
 }
